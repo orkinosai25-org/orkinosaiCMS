@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{C2C57039-C3D6-437F-BD08-04958ECE241E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Evaluation", "Evaluation", "{D731A5E7-1BDB-43DB-935B-F313189A4609}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrkinosaiCMS.Core", "src\Evaluation\OrkinosaiCMS.Core\OrkinosaiCMS.Core.csproj", "{C63C46E8-21D5-4A8B-A4FE-18F624B95BF5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrkinosaiCMS.Infrastructure", "src\Evaluation\OrkinosaiCMS.Infrastructure\OrkinosaiCMS.Infrastructure.csproj", "{67C6D09E-2E6C-4A7A-A667-1E9606F09599}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrkinosaiCMS.Modules.Abstractions", "src\Evaluation\OrkinosaiCMS.Modules.Abstractions\OrkinosaiCMS.Modules.Abstractions.csproj", "{DA55CFCE-02C3-44A6-9565-B9718BC9E23A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrkinosaiCMS.Shared", "src\Evaluation\OrkinosaiCMS.Shared\OrkinosaiCMS.Shared.csproj", "{89576868-1096-4BBD-AF0D-48E019469B49}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{3110F054-8FC0-433A-8497-1F1B8F086052}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrkinosaiCMS.Eval.Tests", "tests\OrkinosaiCMS.Eval.Tests\OrkinosaiCMS.Eval.Tests.csproj", "{85129932-76EC-40E1-958C-B04FC4F840F7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C63C46E8-21D5-4A8B-A4FE-18F624B95BF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C63C46E8-21D5-4A8B-A4FE-18F624B95BF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C63C46E8-21D5-4A8B-A4FE-18F624B95BF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C63C46E8-21D5-4A8B-A4FE-18F624B95BF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{67C6D09E-2E6C-4A7A-A667-1E9606F09599}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67C6D09E-2E6C-4A7A-A667-1E9606F09599}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{67C6D09E-2E6C-4A7A-A667-1E9606F09599}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{67C6D09E-2E6C-4A7A-A667-1E9606F09599}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA55CFCE-02C3-44A6-9565-B9718BC9E23A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA55CFCE-02C3-44A6-9565-B9718BC9E23A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA55CFCE-02C3-44A6-9565-B9718BC9E23A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA55CFCE-02C3-44A6-9565-B9718BC9E23A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{89576868-1096-4BBD-AF0D-48E019469B49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89576868-1096-4BBD-AF0D-48E019469B49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89576868-1096-4BBD-AF0D-48E019469B49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89576868-1096-4BBD-AF0D-48E019469B49}.Release|Any CPU.Build.0 = Release|Any CPU
+		{85129932-76EC-40E1-958C-B04FC4F840F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{85129932-76EC-40E1-958C-B04FC4F840F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{85129932-76EC-40E1-958C-B04FC4F840F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{85129932-76EC-40E1-958C-B04FC4F840F7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D731A5E7-1BDB-43DB-935B-F313189A4609} = {C2C57039-C3D6-437F-BD08-04958ECE241E}
+		{C63C46E8-21D5-4A8B-A4FE-18F624B95BF5} = {D731A5E7-1BDB-43DB-935B-F313189A4609}
+		{67C6D09E-2E6C-4A7A-A667-1E9606F09599} = {D731A5E7-1BDB-43DB-935B-F313189A4609}
+		{DA55CFCE-02C3-44A6-9565-B9718BC9E23A} = {D731A5E7-1BDB-43DB-935B-F313189A4609}
+		{89576868-1096-4BBD-AF0D-48E019469B49} = {D731A5E7-1BDB-43DB-935B-F313189A4609}
+		{85129932-76EC-40E1-958C-B04FC4F840F7} = {3110F054-8FC0-433A-8497-1F1B8F086052}
+	EndGlobalSection
+EndGlobal

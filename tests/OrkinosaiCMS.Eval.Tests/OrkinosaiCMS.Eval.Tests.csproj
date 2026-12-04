@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Evaluation\OrkinosaiCMS.Core\OrkinosaiCMS.Core.csproj" />
+    <ProjectReference Include="..\..\src\Evaluation\OrkinosaiCMS.Infrastructure\OrkinosaiCMS.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Evaluation\OrkinosaiCMS.Modules.Abstractions\OrkinosaiCMS.Modules.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Evaluation\OrkinosaiCMS.Shared\OrkinosaiCMS.Shared.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
