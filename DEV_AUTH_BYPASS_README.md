@@ -62,7 +62,7 @@ Delete this file: `DEV_AUTH_BYPASS_README.md`
 
 1. Build and run the application
 2. Verify `/admin` redirects to `/oqtane-login` when not authenticated
-3. Login with valid credentials (e.g., `admin` / `oqtane123`)
+3. Configure `CMS_AUTH_SECRET` securely and log in with `admin` and that secret
 4. Verify admin panel is accessible after login
 5. Verify admin button only shows for authenticated administrators
 6. Verify logout works correctly

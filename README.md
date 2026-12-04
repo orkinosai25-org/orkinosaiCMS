@@ -164,7 +164,9 @@ Navigate to `https://localhost:5001`
 
 Navigate to `https://localhost:5001/oqtane-login` and sign in with:
 - **Username:** `admin` (or any username containing "admin")
-- **Password:** `oqtane123`
+- **Password:** the value of the `CMS_AUTH_SECRET` environment variable, set securely before starting the application.
+
+Login fails when `CMS_AUTH_SECRET` is missing or blank. This demo uses one shared secret and grants administrator access to any username containing "admin"; use proper per-user authentication and authorization for production.
 
 You will be immediately redirected to the admin panel at `/admin` with full access to CMS management features.
 
