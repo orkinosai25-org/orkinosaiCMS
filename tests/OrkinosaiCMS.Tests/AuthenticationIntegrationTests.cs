@@ -154,42 +154,6 @@ public class AuthenticationIntegrationTests
 
     #region OqtaneAuthService Integration Tests
 
-    [Theory]
-    [InlineData("admin", "oqtane123", true, "Administrator")]
-    [InlineData("testadmin", "oqtane123", true, "Administrator")]
-    [InlineData("myadmin", "oqtane123", true, "Administrator")]
-    [InlineData("regularuser", "oqtane123", true, "User")]
-    [InlineData("john", "oqtane123", true, "User")]
-    [InlineData("admin", "wrongpassword", false, null)]
-    public void OqtaneAuthService_AuthenticationLogic_WorksCorrectly(
-        string username, string password, bool shouldSucceed, string? expectedRole)
-    {
-        // Test the authentication logic directly
-        // This simulates what OqtaneAuthService does internally
-        
-        // Act
-        bool authResult = false;
-        string? actualRole = null;
-        
-        if (!string.IsNullOrWhiteSpace(username) && !string.IsNullOrWhiteSpace(password))
-        {
-            if (password == "oqtane123")
-            {
-                authResult = true;
-                actualRole = username.Contains("admin", StringComparison.OrdinalIgnoreCase) 
-                    ? "Administrator" 
-                    : "User";
-            }
-        }
-
-        // Assert
-        Assert.Equal(shouldSucceed, authResult);
-        if (shouldSucceed)
-        {
-            Assert.Equal(expectedRole, actualRole);
-        }
-    }
-
     [Fact]
     public void OqtaneAuthService_RoleDetection_CaseInsensitive()
     {

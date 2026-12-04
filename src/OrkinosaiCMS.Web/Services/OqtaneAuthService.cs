@@ -45,7 +45,7 @@ public class OqtaneAuthService : IOqtaneAuthService
 
     /// <summary>
     /// Authenticate user using Oqtane-style logic
-    /// For demo purposes, accepts any username with password "oqtane123"
+    /// For demo purposes, accepts any username with the configured shared secret
     /// Creates proper authentication state with JWT token and claims
     /// Admins get administrator role, others get user role
     /// </summary>
@@ -61,8 +61,14 @@ public class OqtaneAuthService : IOqtaneAuthService
             return false;
         }
 
-        // Simple authentication for demo - in real scenario, this would check against Oqtane user database
-        if (password == "oqtane123")
+        var configuredSecret = Environment.GetEnvironmentVariable("CMS_AUTH_SECRET");
+        if (string.IsNullOrWhiteSpace(configuredSecret))
+        {
+            _logger.LogError("Oqtane Auth: CMS_AUTH_SECRET is not configured");
+            return false;
+        }
+
+        if (string.Equals(password, configuredSecret, StringComparison.Ordinal))
         {
             var userId = GenerateUserId(username);
             var displayName = $"Oqtane User - {username}";
