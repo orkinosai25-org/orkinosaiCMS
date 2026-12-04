@@ -44,13 +44,8 @@ npm run dev
 
 ## 🧪 Test Cards
 
-Use these cards for testing:
-
-| Card Number | Result |
-|-------------|--------|
-| `4242 4242 4242 4242` | Success |
-| `4000 0025 0000 3155` | Requires 3D Secure |
-| `4000 0000 0000 9995` | Declined |
+Use the cards in the [Stripe Testing Guide](https://stripe.com/docs/testing)
+to test successful payments, authentication, and declines.
 
 - Any future expiration date (e.g., `12/34`)
 - Any 3-digit CVC

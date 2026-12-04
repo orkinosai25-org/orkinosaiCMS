@@ -206,7 +206,7 @@ SQL_SERVER="orkinosaicms-sql"
 SQL_DB="orkinosaicms-db"
 WEBAPP_NAME="orkinosaicms-app"
 SQL_ADMIN="sqladmin"
-SQL_PASSWORD="YourSecurePassword123!"
+SQL_PASSWORD="<PLACEHOLDER>"
 
 # Login to Azure
 az login

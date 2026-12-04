@@ -444,14 +444,8 @@ VITE_API_BASE_URL=https://mosaic-saas.azurewebsites.net/api
 
 ### Test Cards
 
-Use these test card numbers:
-
-| Card Number         | Description                    |
-|---------------------|--------------------------------|
-| 4242 4242 4242 4242 | Successful payment             |
-| 4000 0025 0000 3155 | Requires authentication (3DS)  |
-| 4000 0000 0000 9995 | Declined (insufficient funds)  |
-| 4000 0000 0000 0002 | Declined (generic decline)     |
+Use the test cards listed in the [Stripe Testing Guide](https://stripe.com/docs/testing)
+to exercise successful payments, authentication, and declines.
 
 - Use any future expiration date (e.g., `12/34`)
 - Use any 3-digit CVC

@@ -192,7 +192,7 @@ LOCATION="eastus"
 SQL_SERVER="orkinosaicms-sql-$(date +%s)"
 SQL_DB="orkinosaicms-db"
 SQL_ADMIN="sqladmin"
-SQL_PASSWORD="YourSecure@Password123"
+SQL_PASSWORD="<PLACEHOLDER>"
 APP_NAME="orkinosaicms-app-$(date +%s)"
 APP_PLAN="orkinosaicms-plan"
 
