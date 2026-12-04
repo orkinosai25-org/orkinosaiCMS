@@ -444,7 +444,7 @@ services:
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
       - ACCEPT_EULA=Y
-      - SA_PASSWORD=YourStrong@Passw0rd
+      - SA_PASSWORD=<PLACEHOLDER>
     ports:
       - "1433:1433"
     volumes:

@@ -192,7 +192,7 @@ using (var scope = app.Services.CreateScope())
 
 ### "LocalDB not supported"
 LocalDB is Windows-only. For Linux/Mac:
-1. Use Docker: `docker run -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=YourPassword123" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest`
+1. Use Docker: `docker run -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=<PLACEHOLDER>" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest`
 2. Update connection string to point to Docker instance
 
 ### Migration Errors
