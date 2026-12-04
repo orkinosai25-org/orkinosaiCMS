@@ -14,67 +14,73 @@ A modern, modular Content Management System built on .NET 10 and Blazor, inspire
 - **Zoota AI Assistant**: 🤖 AI-powered chat assistant for admin tasks and **visual page design** (see [User Guide](docs/ZOOTA_USER_GUIDE.md) & [Page Designer Integration](docs/ZOOTA_PAGE_DESIGNER.md))
 - **SaaS-Ready**: Architecture designed for multi-tenancy (coming soon)
 
-## .NET 8 offline evaluation status
+## .NET 8 offline evaluation
 
-**Blocked: this branch does not provide an offline .NET 8 CMS build.** All nine
-solution projects and the separate test project still target .NET 10. There is
-no checked-in local NuGet feed or complete set of package archives. A global
-packages cache is not a NuGet package source. The direct and transitive package
-closure, redistribution licenses, and total bundle size have not been verified;
-in particular, ImageSharp uses a split license. Package availability online
-does not establish that the dependency set can be redistributed in this
-repository or restored offline. No package bundle or eligibility approval is
-claimed.
+`OrkinosaiCMS.Eval.sln` is a **reduced, non-runnable-CMS evaluation**, not a
+port of the full application. Its five projects target .NET 8 and have no
+NuGet package references or vendored packages. They use BCL APIs only:
 
-The only project compiled in the .NET 8 offline probe below was
-`OrkinosaiCMS.Shared`, which contains shared DTOs and has no package
-references. This is **not** a runnable CMS or a substitute for the requested
-evaluation build. The following projects were not built: `OrkinosaiCMS.Core`,
-`OrkinosaiCMS.Infrastructure`, `OrkinosaiCMS.Modules.Abstractions`,
-`OrkinosaiCMS.Modules.Content`, `OrkinosaiCMS.Modules.Hero`,
-`OrkinosaiCMS.Modules.Features`, `OrkinosaiCMS.Modules.ContactForm`, and
-`OrkinosaiCMS.Web`. `OrkinosaiCMS.Tests` was not restored, built, or run.
-Zoota AI, Stripe, and Azure SQL/Blob integrations have not been removed or
-changed; they are outside the Shared-only probe, not a separately delivered
-evaluation configuration.
+| Evaluation project | Included code |
+| --- | --- |
+| `OrkinosaiCMS.Core` | Linked domain entities and interfaces, except ASP.NET Identity `ApplicationUser` |
+| `OrkinosaiCMS.Shared` | Linked DTOs |
+| `OrkinosaiCMS.Modules.Abstractions` | Linked `IModule` and `ModuleAttribute`, not the Blazor `ModuleBase` |
+| `OrkinosaiCMS.Infrastructure` | Evaluation-only in-memory implementation of `IRepository<T>` |
+| `OrkinosaiCMS.Eval.Tests` | Console checks; exit code is nonzero on failure |
 
-Further work requires compatible .NET 8 dependencies and a complete,
-license-reviewed local feed, then a verified compatibility port and test run.
-For example, the web project uses `MapStaticAssets` and `@Assets`, which need
-compatible static-file handling on .NET 8. No compatibility or behavior claim
-is made for the unbuilt projects. The test project references Web and is not
-in `OrkinosaiCMS.sln`, so it must be invoked separately.
+These are separate project files under `src/Evaluation`, linking existing
+source where applicable. The original .NET 10 projects and integrations are
+unchanged. Web, all four Razor module projects, the original infrastructure
+services, EF Core, SQLite, Azure SQL/Blob, Stripe, Zoota AI, and
+`tests/OrkinosaiCMS.Tests` are excluded. The latter is not in the original
+solution and requires the web project and NuGet packages. No original
+application tests are claimed as passing.
 
-### Reproduce the offline probe
+The evaluation repository keeps mutable entity references in memory, applies
+soft-delete filtering, uses immediate writes, and loses all data when the
+instance is discarded. Range operations can partially apply on error or
+cancellation. It does not provide persistence, EF query semantics, change
+tracking, `IUnitOfWork`, transactions, or rollback; it is not a production
+replacement. The full .NET 8 CMS remains blocked on a compatible port and
+license-reviewed dependency source; for example, Web uses `MapStaticAssets`
+and `@Assets`. .NET 8 is out of support; this build is for evaluation only.
 
-On Linux with the **.NET SDK 8.0.428** and its .NET 8 targeting packs installed,
-run the following from the repository root. It creates an empty local source
-and package cache in a temporary directory, pins that SDK, disables NuGet
-auditing for the probe, and overrides the target framework only for these
-commands. The repository itself remains targeted at .NET 10.
+### Build and run offline
+
+On a clean checkout with only the .NET 8 SDK and targeting packs installed:
+
+```bash
+dotnet build OrkinosaiCMS.Eval.sln
+dotnet run --project tests/OrkinosaiCMS.Eval.Tests
+```
+
+For a reproducible Linux verification with SDK **8.0.428** installed alongside
+other SDKs, run the following from a fresh checkout. It pins the SDK in a
+temporary working directory, uses a fresh package and HTTP cache, and enables
+only an empty local NuGet source. It does not change the repository's normal
+NuGet configuration.
 
 ```bash
 root="$(pwd)"
 probe="$(mktemp -d)"
-mkdir -p "$probe/feed" "$probe/packages" "$probe/http-cache"
+mkdir -p "$probe/home/.nuget/NuGet" "$probe/feed" "$probe/packages" "$probe/http"
 printf '{"sdk":{"version":"8.0.428","rollForward":"disable"}}\n' > "$probe/global.json"
-printf '<configuration><packageSources><clear/><add key="empty" value="%s/feed" /></packageSources></configuration>\n' "$probe" > "$probe/NuGet.Config"
+printf '<configuration><packageSources><clear/><add key="empty" value="%s/feed" /></packageSources></configuration>\n' "$probe" > "$probe/home/.nuget/NuGet/NuGet.Config"
+export HOME="$probe/home" DOTNET_CLI_HOME="$probe/home"
 export NUGET_PACKAGES="$probe/packages"
-export NUGET_HTTP_CACHE_PATH="$probe/http-cache"
+export NUGET_HTTP_CACHE_PATH="$probe/http"
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1
 cd "$probe"
 dotnet --version
-dotnet restore "$root/OrkinosaiCMS.sln" --configfile "$probe/NuGet.Config" -p:TargetFramework=net8.0 -p:NuGetAudit=false
-dotnet restore "$root/tests/OrkinosaiCMS.Tests/OrkinosaiCMS.Tests.csproj" --configfile "$probe/NuGet.Config" -p:TargetFramework=net8.0 -p:NuGetAudit=false
-dotnet restore "$root/src/OrkinosaiCMS.Shared/OrkinosaiCMS.Shared.csproj" --configfile "$probe/NuGet.Config" -p:TargetFramework=net8.0 -p:NuGetAudit=false
-dotnet build "$root/src/OrkinosaiCMS.Shared/OrkinosaiCMS.Shared.csproj" --no-restore -p:TargetFramework=net8.0
+dotnet nuget list source
+dotnet build "$root/OrkinosaiCMS.Eval.sln"
+dotnet run --project "$root/tests/OrkinosaiCMS.Eval.Tests"
 ```
 
-In the preparation environment, SDK 8.0.428 restored and built Shared with
-zero warnings and errors. The solution and test-project restores failed with
-`NU1101` for missing packages including Entity Framework Core, BCrypt,
-ImageSharp, xUnit, and the test SDK. No application build or tests were run.
-The empty source is intentional for this diagnostic; it is not the requested
-complete offline feed.
+In the preparation environment, the evaluation solution restored and built
+with zero warnings and errors, and all six console checks passed. The package
+cache remained empty. The full .NET 10 solution and its tests were not run
+in this offline verification.
 
 To obtain a zip of the exact checked-out branch commit without build artifacts,
 run `git rev-parse HEAD` to record the commit, then
