@@ -33,8 +33,16 @@ public sealed class InMemoryRepository<T> : IRepository<T> where T : BaseEntity
         }
     }
 
-    public async Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
-        => (await FindAsync(predicate, cancellationToken)).FirstOrDefault();
+    public Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ArgumentNullException.ThrowIfNull(predicate);
+        var matches = predicate.Compile();
+        lock (_sync)
+        {
+            return Task.FromResult(_entities.Values.FirstOrDefault(entity => !entity.IsDeleted && matches(entity)));
+        }
+    }
 
     public Task<T> AddAsync(T entity, CancellationToken cancellationToken = default)
     {
@@ -109,6 +117,14 @@ public sealed class InMemoryRepository<T> : IRepository<T> where T : BaseEntity
     public async Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken cancellationToken = default)
         => (await FindAsync(predicate ?? (_ => true), cancellationToken)).Count();
 
-    public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
-        => (await FindAsync(predicate, cancellationToken)).Any();
+    public Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ArgumentNullException.ThrowIfNull(predicate);
+        var matches = predicate.Compile();
+        lock (_sync)
+        {
+            return Task.FromResult(_entities.Values.Any(entity => !entity.IsDeleted && matches(entity)));
+        }
+    }
 }

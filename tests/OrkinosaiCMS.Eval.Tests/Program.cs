@@ -43,6 +43,8 @@ static async Task AddFindCount()
     Check(await repository.FirstOrDefaultAsync(site => site.Name == "First") == first, "first");
     Check(await repository.CountAsync() == 2 && await repository.CountAsync(site => site.Id == 20) == 1, "count");
     Check(await repository.AnyAsync(site => site.Name == "First"), "any");
+    Check(await repository.FirstOrDefaultAsync(site => site.Name == "First" || int.Parse(site.Name) == 1) == first, "first short circuits");
+    Check(await repository.AnyAsync(site => site.Name == "First" || int.Parse(site.Name) == 1), "any short circuits");
     var snapshot = await repository.GetAllAsync();
     await repository.AddAsync(new Site());
     Check(snapshot.Count() == 2, "collection snapshot");

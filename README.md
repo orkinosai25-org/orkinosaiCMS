@@ -34,7 +34,8 @@ unchanged. Web, all four Razor module projects, the original infrastructure
 services, EF Core, SQLite, Azure SQL/Blob, Stripe, Zoota AI, and
 `tests/OrkinosaiCMS.Tests` are excluded. The latter is not in the original
 solution and requires the web project and NuGet packages. No original
-application tests are claimed as passing.
+application tests are claimed as passing. The console runner must be invoked
+with `dotnet run`; `dotnet test` does not discover or execute its checks.
 
 The evaluation repository keeps mutable entity references in memory, applies
 soft-delete filtering, uses immediate writes, and loses all data when the
