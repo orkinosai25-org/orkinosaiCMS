@@ -193,47 +193,16 @@ All endpoints require `[Authorize(Roles = "Administrator")]`.
 
 To use Zoota, you need an admin account:
 
-**Option 1: Database Seeding (Recommended)**
+Create an active account through `IUserService.CreateAsync` using your own account details and a securely supplied password. Retrieve the Administrator role through `IRoleService.GetByNameAsync`, then assign it to the account through `IUserService.AssignRolesAsync`.
 
-Add to `SeedData.cs`:
-```csharp
-// Create admin user
-var adminUser = new User
-{
-    Username = "admin",
-    Email = "admin@orkinosaicms.local",
-    DisplayName = "Administrator",
-    IsActive = true
-};
-await userService.CreateAsync(adminUser, "Admin@123");
-
-// Assign Administrator role
-var adminRole = await roleService.GetByNameAsync("Administrator");
-await userService.AssignRolesAsync(adminUser.Id, new[] { adminRole.Id });
-```
-
-**Option 2: Manual Database Entry**
-
-Run SQL after database migration:
-```sql
--- Insert user (password hash is for "Admin@123")
-INSERT INTO Users (Username, Email, DisplayName, PasswordHash, IsActive, CreatedOn, CreatedBy)
-VALUES ('admin', 'admin@orkinosaicms.local', 'Administrator', 
-        '$2a$11$...', 1, GETDATE(), 'system');
-
--- Get the user ID and assign Administrator role
-INSERT INTO UserRoles (UserId, RoleId, CreatedOn)
-SELECT u.Id, r.Id, GETDATE()
-FROM Users u, Roles r
-WHERE u.Username = 'admin' AND r.Name = 'Administrator';
-```
+Do not copy sample user records or password hashes into the database, or commit account details or credentials to documentation.
 
 ### Logging In
 
 1. Navigate to: `https://localhost:5001/admin/login`
 2. Enter credentials:
-   - Username: `admin`
-   - Password: `Admin@123` (or your custom password)
+   - Username: `<YOUR_USERNAME>`
+   - Password: `<YOUR_PASSWORD>`
 3. Click "Sign In"
 
 After successful login, you'll be redirected to the admin dashboard where Zoota is available.

@@ -44,13 +44,13 @@ npm run dev
 
 ## 🧪 Test Cards
 
-Use these cards for testing:
+Use the [Stripe testing guide](https://stripe.com/docs/testing) to choose a test card for each scenario. Replace `<TEST_CARD_NUMBER>` with the corresponding value in your test environment:
 
 | Card Number | Result |
 |-------------|--------|
-| `4242 4242 4242 4242` | Success |
-| `4000 0025 0000 3155` | Requires 3D Secure |
-| `4000 0000 0000 9995` | Declined |
+| `<TEST_CARD_NUMBER>` | Success |
+| `<TEST_CARD_NUMBER>` | Requires 3D Secure |
+| `<TEST_CARD_NUMBER>` | Declined |
 
 - Any future expiration date (e.g., `12/34`)
 - Any 3-digit CVC

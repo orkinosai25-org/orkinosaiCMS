@@ -2,19 +2,13 @@
 
 ## Overview
 
-Both the CMS (OrkinosaiCMS.Web) and Mosaic (MosaicCMS) web projects now have the SQL Server connection string configured in their respective `appsettings.json` files:
+Both the CMS (OrkinosaiCMS.Web) and Mosaic (MosaicCMS) web projects use the `DefaultConnection` SQL Server connection string. Connection string values are omitted from this guide:
 
 ```
-Server=tcp:orkinosai.database.windows.net,1433;
-Initial Catalog=mosaic-saas;
-Persist Security Info=False;
-User ID=sqladmin;
-Password=Sarica-Ali-DedeI1974;
-MultipleActiveResultSets=False;
-Encrypt=True;
-TrustServerCertificate=False;
-Connection Timeout=30
+<PLACEHOLDER>
 ```
+
+Replace `<PLACEHOLDER>` in the examples below with your environment-specific connection string, supplied through a secure configuration mechanism.
 
 ## Connection String Locations
 
@@ -38,7 +32,7 @@ For production deployments, you should override the connection string using one 
 Navigate to Azure Portal → Your App Service → Configuration → Connection Strings:
 
 - **Name**: `DefaultConnection`
-- **Value**: `Server=tcp:orkinosai.database.windows.net,1433;Initial Catalog=mosaic-saas;Persist Security Info=False;User ID=<PRODUCTION_SERVICE_ACCOUNT>;Password=<PRODUCTION_PASSWORD>;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30`
+- **Value**: `<PLACEHOLDER>`
 - **Type**: `SQLServer`
 
 **Security Best Practice**: Use a dedicated service account (e.g., `mosaic_app_user`) with minimal required permissions instead of the `sqladmin` administrative account. Grant only the necessary database permissions (e.g., `db_datareader`, `db_datawriter`, `db_ddladmin` if migrations are needed).
@@ -56,7 +50,7 @@ For the most secure production deployments:
 az keyvault secret set \
   --vault-name mosaic-keyvault \
   --name DefaultConnection \
-  --value "Server=tcp:orkinosai.database.windows.net,1433;Initial Catalog=mosaic-saas;Persist Security Info=False;User ID=<PRODUCTION_SERVICE_ACCOUNT>;Password=<PRODUCTION_PASSWORD>;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30"
+  --value "<PLACEHOLDER>"
 ```
 
 **Security Best Practice**: Use a dedicated service account with least privilege access. Create a SQL user specifically for the application with only the required permissions rather than using the `sqladmin` administrative account.
@@ -68,7 +62,7 @@ Ensure the application has a managed identity configured with access to the Key 
 Set the environment variable using double underscore notation:
 
 ```bash
-ConnectionStrings__DefaultConnection="Server=tcp:orkinosai.database.windows.net,1433;..."
+ConnectionStrings__DefaultConnection="<PLACEHOLDER>"
 ```
 
 This method works for:
@@ -101,7 +95,7 @@ cd src/OrkinosaiCMS.Web
 cd src/MosaicCMS
 
 # Set connection string via user secrets
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=tcp:orkinosai.database.windows.net,1433;Initial Catalog=mosaic-saas;Persist Security Info=False;User ID=sqladmin;Password=<DEV_PASSWORD>;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<PLACEHOLDER>"
 
 # Verify
 dotnet user-secrets list

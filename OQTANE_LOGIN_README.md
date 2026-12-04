@@ -77,7 +77,7 @@ src/OrkinosaiCMS.Web/
 ### Demo Credentials
 
 The Oqtane authentication system accepts:
-- **Password**: `oqtane123` (required for all users)
+- **Password**: `<YOUR_PASSWORD>` (replace with your configured demo password)
 - **Admin Access**: Use username containing "admin" (e.g., `admin`, `testadmin`, `myadmin`)
 - **Regular User**: Any username without "admin" (e.g., `john`, `testuser`)
 
@@ -184,7 +184,7 @@ The demo password is defined in `OqtaneAuthService.cs`:
 
 ```csharp
 // Change this line to use a different demo password
-if (password == "oqtane123")
+if (password == "<YOUR_PASSWORD>")
 ```
 
 ## Security Considerations
@@ -212,7 +212,7 @@ For production use, you should:
 | Login URL | `/oqtane-login` (all other login routes redirect here) |
 | Service | `OqtaneAuthService` |
 | Session Storage | JWT tokens via `CustomAuthenticationStateProvider` |
-| Demo Password | `oqtane123` |
+| Demo Password | `<YOUR_PASSWORD>` |
 | Success Page | Hello World page at `/oqtane-hello` |
 | User Authentication | Demo-only (username pattern matching) |
 | Navigation Link | "🚀 Oqtane Login" |
@@ -229,7 +229,7 @@ For production use, you should:
    ```
    1. Visit /oqtane-login
    2. Enter username: admin (or any username containing "admin")
-   3. Enter password: oqtane123
+   3. Enter password: <YOUR_PASSWORD>
    4. Click "Sign In"
    5. Verify immediate redirect to /admin (Admin Dashboard)
    6. Verify no intermediate pages or "Loading..." screens
@@ -241,7 +241,7 @@ For production use, you should:
    ```
    1. Visit /oqtane-login
    2. Enter username: testuser (any username without "admin")
-   3. Enter password: oqtane123
+   3. Enter password: <YOUR_PASSWORD>
    4. Click "Sign In"
    5. Verify immediate redirect to /cms-home (CMS home page)
    6. Verify no intermediate pages or "Loading..." screens
