@@ -14,6 +14,81 @@ A modern, modular Content Management System built on .NET 10 and Blazor, inspire
 - **Zoota AI Assistant**: 🤖 AI-powered chat assistant for admin tasks and **visual page design** (see [User Guide](docs/ZOOTA_USER_GUIDE.md) & [Page Designer Integration](docs/ZOOTA_PAGE_DESIGNER.md))
 - **SaaS-Ready**: Architecture designed for multi-tenancy (coming soon)
 
+## .NET 8 offline evaluation
+
+`OrkinosaiCMS.Eval.sln` is a **reduced, non-runnable-CMS evaluation**, not a
+port of the full application. Its five projects target .NET 8 and have no
+NuGet package references or vendored packages. They use BCL APIs only:
+
+| Evaluation project | Included code |
+| --- | --- |
+| `OrkinosaiCMS.Core` | Linked domain entities and interfaces, except ASP.NET Identity `ApplicationUser` |
+| `OrkinosaiCMS.Shared` | Linked DTOs |
+| `OrkinosaiCMS.Modules.Abstractions` | Linked `IModule` and `ModuleAttribute`, not the Blazor `ModuleBase` |
+| `OrkinosaiCMS.Infrastructure` | Evaluation-only in-memory implementation of `IRepository<T>` |
+| `OrkinosaiCMS.Eval.Tests` | Console checks; exit code is nonzero on failure |
+
+These are separate project files under `src/Evaluation`, linking existing
+source where applicable. The original .NET 10 projects and integrations are
+unchanged. Web, all four Razor module projects, the original infrastructure
+services, EF Core, SQLite, Azure SQL/Blob, Stripe, Zoota AI, and
+`tests/OrkinosaiCMS.Tests` are excluded. The latter is not in the original
+solution and requires the web project and NuGet packages. No original
+application tests are claimed as passing. The console runner must be invoked
+with `dotnet run`; `dotnet test` does not discover or execute its checks.
+
+The evaluation repository keeps mutable entity references in memory, applies
+soft-delete filtering, uses immediate writes, and loses all data when the
+instance is discarded. Range operations can partially apply on error or
+cancellation. It does not provide persistence, EF query semantics, change
+tracking, `IUnitOfWork`, transactions, or rollback; it is not a production
+replacement. The full .NET 8 CMS remains blocked on a compatible port and
+license-reviewed dependency source; for example, Web uses `MapStaticAssets`
+and `@Assets`. .NET 8 is out of support; this build is for evaluation only.
+
+### Build and run offline
+
+On a clean checkout with only the .NET 8 SDK and targeting packs installed:
+
+```bash
+dotnet build OrkinosaiCMS.Eval.sln
+dotnet run --project tests/OrkinosaiCMS.Eval.Tests
+```
+
+For a reproducible Linux verification with SDK **8.0.428** installed alongside
+other SDKs, run the following from a fresh checkout. It pins the SDK in a
+temporary working directory, uses a fresh package and HTTP cache, and enables
+only an empty local NuGet source. It does not change the repository's normal
+NuGet configuration.
+
+```bash
+root="$(pwd)"
+probe="$(mktemp -d)"
+mkdir -p "$probe/home/.nuget/NuGet" "$probe/feed" "$probe/packages" "$probe/http"
+printf '{"sdk":{"version":"8.0.428","rollForward":"disable"}}\n' > "$probe/global.json"
+printf '<configuration><packageSources><clear/><add key="empty" value="%s/feed" /></packageSources></configuration>\n' "$probe" > "$probe/home/.nuget/NuGet/NuGet.Config"
+export HOME="$probe/home" DOTNET_CLI_HOME="$probe/home"
+export NUGET_PACKAGES="$probe/packages"
+export NUGET_HTTP_CACHE_PATH="$probe/http"
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1
+cd "$probe"
+dotnet --version
+dotnet nuget list source
+dotnet build "$root/OrkinosaiCMS.Eval.sln"
+dotnet run --project "$root/tests/OrkinosaiCMS.Eval.Tests"
+```
+
+In the preparation environment, the evaluation solution restored and built
+with zero warnings and errors, and all six console checks passed. The package
+cache remained empty. The full .NET 10 solution and its tests were not run
+in this offline verification.
+
+To obtain a zip of the exact checked-out branch commit without build artifacts,
+run `git rev-parse HEAD` to record the commit, then
+`git archive --format=zip --output=/tmp/orkinosaiCMS-branch.zip HEAD`. This
+archive contains tracked files at that commit, not uncommitted changes or
+external packages.
+
 ## 📋 Requirements
 
 - .NET 10 SDK
